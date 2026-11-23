@@ -1,0 +1,173 @@
+:root {
+ 
+  --color-primary-50:  #e2dbf7;
+  --color-primary-100: #c4b6ee;
+  --color-primary-200: #a792e6;
+  --color-primary-300: #8a6ede;
+  --color-primary-400: #6c49d5;
+  --color-primary-500: #532dc5;
+  --color-primary-600: #4927ac;
+  --color-primary-700: #3e2294;
+  --color-primary-800: #341c7b;
+  --color-primary-900: #2a1763;
+
+
+  --color-neutral-50:  #f7f6f8;
+  --color-neutral-100: #efeef2;
+  --color-neutral-200: #e7e5eb;
+  --color-neutral-300: #dedce4;
+  --color-neutral-400: #d6d4de;
+  --color-neutral-500: #d6d4de;
+  --color-neutral-600: #a9a4b9;
+  --color-neutral-700: #847c9a;
+  --color-neutral-800: #625b76;
+  --color-neutral-900: #413d4f;
+
+
+  --bg-page: var(--color-neutral-50);
+  --bg-card: #ffffff;
+  --text-main: var(--color-neutral-900);
+  --text-muted: var(--color-neutral-800);
+  --text-on-brand: #ffffff;
+  --brand: var(--color-primary-600);
+  --border-subtle: var(--color-neutral-300);
+
+
+  --color-accent-oklch: oklch(0.80 0.16 85);
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  margin: 0;
+  padding-bottom: 4rem;
+}
+
+header {
+  background-color: var(--color-primary-900);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  a {
+    color: var(--text-on-brand);
+    font-weight: 700;
+    text-decoration: none;
+    margin-right: auto;
+  }
+
+  button {
+    color: var(--text-on-brand);
+    border-color: var(--color-primary-400);
+  }
+}
+
+h1, h2 {
+  padding-inline: 1rem;
+
+button[aria-label] {
+  background: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--bg-card);
+  border-top: 1px solid var(--border-subtle);
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: space-around;
+  }
+
+  a {
+    display: block;
+    padding: 1rem 0.5rem;
+    color: var(--text-muted);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--text-main);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    &[aria-current="page"] {
+      color: var(--brand);
+      font-weight: 700;
+    }
+  }
+}
+
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  padding: 1rem;
+  margin: 0 1rem 1rem;
+
+  h3 {
+    margin-top: 0;
+  }
+
+  h3 a {
+    color: var(--text-main);
+    text-decoration: none;
+  }
+
+  .autor {
+    color: var(--text-muted);
+  }
+
+  .precio {
+    color: var(--brand);
+    font-weight: 700;
+  }
+
+  button {
+    background-color: var(--brand);
+    color: var(--text-on-brand);
+    border: none;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+  }
+}
+
+
+h2 + .card {
+  border: 2px solid var(--brand);
+}
+
+
+.badge {
+  display: inline-block;
+  background-color: var(--color-accent-oklch);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 1rem;
+
+  &:empty {
+    display: none;
+  }
+}
+
+/* Tarjetas con badge visible */
+article:has(.badge:not(:empty)) {
+  background-color: var(--color-primary-50);
+}
+}
