@@ -3,14 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>La Trastienda · Novela negra y thriller</title>
+  <title>La Trastienda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
   <header>
-    <a href="index.html">La Trastienda</a>
-    <button type="button" aria-label="Buscar">🔍</button>
-    <button type="button" aria-label="Abrir menú">☰</button>
+    <a href="index.html" class="brand">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+        <circle cx="12" cy="9.5" r="2" />
+        <path d="M12 11.5v2.5" />
+      </svg>
+      La Trastienda
+    </a>
+    <button type="button" aria-label="Buscar">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+    </button>
+    <button type="button" popovertarget="menu-drawer" aria-label="Abrir menú">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 12h16" />
+        <path d="M4 6h16" />
+        <path d="M4 18h16" />
+      </svg>
+    </button>
   </header>
 
   <main>
@@ -19,28 +40,45 @@
     <section>
       <h2>Novedades</h2>
 
-      <article>
-        <h3><a href="detalle.html">La paciente silenciosa</a></h3>
-        <p>Alex Michaelides</p>
-        <p>19,90 €</p>
+      <article class="card">
+        <img class="card-cover" src="img/paciente-silenciosa.jpg" alt="Portada de La paciente silenciosa" width="400" height="600">
+        <span class="badge">Novedad</span>
+        <h3 class="card-title"><a href="detalle.html">La paciente silenciosa</a></h3>
+        <p class="card-author">Alex Michaelides</p>
+        <div class="card-footer">
+          <p class="card-price">19,90 €</p>
+          <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
+        </div>
       </article>
 
-      <article>
-        <h3><a href="detalle.html">Perdida</a></h3>
-        <p>Gillian Flynn</p>
-        <p>18,95 €</p>
+      <article class="card">
+        <img class="card-cover" src="img/perdida.jpg" alt="Portada de Perdida" width="400" height="600">
+        <h3 class="card-title"><a href="detalle.html">Perdida</a></h3>
+        <p class="card-author">Gillian Flynn</p>
+        <div class="card-footer">
+          <p class="card-price">18,95 €</p>
+          <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
+        </div>
       </article>
 
-      <article>
-        <h3><a href="detalle.html">La chica del tren</a></h3>
-        <p>Paula Hawkins</p>
-        <p>17,50 €</p>
+      <article class="card">
+        <img class="card-cover" src="img/chica-del-tren.jpg" alt="Portada de La chica del tren" width="400" height="600">
+        <h3 class="card-title"><a href="detalle.html">La chica del tren</a></h3>
+        <p class="card-author">Paula Hawkins</p>
+        <div class="card-footer">
+          <p class="card-price">17,50 €</p>
+          <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
+        </div>
       </article>
 
-      <article>
-        <h3><a href="detalle.html">El día que se perdió la cordura</a></h3>
-        <p>Javier Castillo</p>
-        <p>19,00 €</p>
+      <article class="card">
+        <img class="card-cover" src="img/dia-que-se-perdio-la-cordura.jpg" alt="Portada de El día que se perdió la cordura" width="400" height="600">
+        <h3 class="card-title"><a href="detalle.html">El día que se perdió la cordura</a></h3>
+        <p class="card-author">Javier Castillo</p>
+        <div class="card-footer">
+          <p class="card-price">19,00 €</p>
+          <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
+        </div>
       </article>
     </section>
 
@@ -48,26 +86,35 @@
       <h2>Recomendados</h2>
 
       <article class="card">
-        <h3><a href="detalle.html">El silencio de la ciudad blanca</a></h3>
-        <p>Eva García Sáenz de Urturi</p>
-         <span class="badge">Más vendido</span>
-        <p>20,90 €</p>
-        <button type="button">Añadir a la cesta</button>
+        <img class="card-cover" src="img/silencio-ciudad-blanca.jpg" alt="Portada de El silencio de la ciudad blanca" width="400" height="600">
+        <span class="badge">Más vendido</span>
+        <h3 class="card-title"><a href="detalle.html">El silencio de la ciudad blanca</a></h3>
+        <p class="card-author">Eva García Sáenz de Urturi</p>
+        <div class="card-footer">
+          <p class="card-price">20,90 €</p>
+          <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
+        </div>
       </article>
 
       <article class="card">
-        <h3><a href="detalle.html">Los hombres que no amaban a las mujeres</a></h3>
-        <p>Stieg Larsson</p>
+        <img class="card-cover" src="img/hombres-que-no-amaban.jpg" alt="Portada de Los hombres que no amaban a las mujeres" width="400" height="600">
         <span class="badge"></span>
-        <p>12,95 €</p>
-        <button type="button">Añadir a la cesta</button>
+        <h3 class="card-title"><a href="detalle.html">Los hombres que no amaban a las mujeres</a></h3>
+        <p class="card-author">Stieg Larsson</p>
+        <div class="card-footer">
+          <p class="card-price">12,95 €</p>
+          <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
+        </div>
       </article>
 
       <article class="card">
-        <h3><a href="detalle.html">El psicoanalista</a></h3>
-        <p>John Katzenbach</p>
-        <p>14,50 €</p>
-        <button type="button">Añadir a la cesta</button>
+        <img class="card-cover" src="img/psicoanalista.jpg" alt="Portada de El psicoanalista" width="400" height="600">
+        <h3 class="card-title"><a href="detalle.html">El psicoanalista</a></h3>
+        <p class="card-author">John Katzenbach</p>
+        <div class="card-footer">
+          <p class="card-price">14,50 €</p>
+          <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
+        </div>
       </article>
     </section>
   </main>
@@ -80,5 +127,37 @@
       <li><a href="perfil.html">Perfil</a></li>
     </ul>
   </nav>
+
+  <aside id="menu-drawer" popover class="drawer" aria-label="Menú lateral">
+    <button type="button" popovertarget="menu-drawer" popovertargetaction="hide" aria-label="Cerrar menú">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </button>
+    <p class="brand">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+        <circle cx="12" cy="9.5" r="2" />
+        <path d="M12 11.5v2.5" />
+      </svg>
+      La Trastienda
+    </p>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="explorar.html">Explorar</a></li>
+      <li><a href="carrito.html">Cesta</a></li>
+      <li><a href="perfil.html">Perfil</a></li>
+    </ul>
+  </aside>
+
+  <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+    <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+    <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+    <a href="carrito.html" class="btn-primary">Ir a la cesta</a>
+    <form method="dialog">
+      <button type="submit" class="btn-secondary">Seguir comprando</button>
+    </form>
+  </dialog>
 </body>
 </html>

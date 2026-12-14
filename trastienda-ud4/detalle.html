@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Trastienda · El silencio de la ciudad blanca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="back-link" aria-label="Volver al inicio">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m12 19-7-7 7-7" />
+        <path d="M19 12H5" />
+      </svg>
+    </a>
+    <a href="index.html" class="brand">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+        <circle cx="12" cy="9.5" r="2" />
+        <path d="M12 11.5v2.5" />
+      </svg>
+      La Trastienda
+    </a>
+  </header>
+
+  <main class="book-detail">
+    <div class="book-cover-wrap">
+      <img class="card-cover" src="img/silencio-ciudad-blanca.jpg" alt="Portada de El silencio de la ciudad blanca" width="400" height="600">
+      <span class="badge badge--featured">Más vendido</span>
+    </div>
+
+    <h1 class="book-title">El silencio de la ciudad blanca</h1>
+    <p class="book-author">Eva García Sáenz de Urturi</p>
+
+    <ul class="book-tags">
+      <li>Novela negra</li>
+      <li>Thriller psicológico</li>
+      <li>Vitoria</li>
+      <li>Trilogía de la Ciudad Blanca</li>
+      <li>Edición especial</li>
+    </ul>
+
+    <p class="book-price">20,90 €</p>
+    <button type="button" class="btn-primary" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
+
+    <section class="book-synopsis">
+      <h2>Sinopsis</h2>
+      <p>Vitoria guarda bajo su aspecto tranquilo una trama de crímenes rituales que obliga a mirar de cerca el pasado de la ciudad. Dos cuerpos aparecen colocados con un simbolismo inquietante y la investigación no admite errores.</p>
+      <p>Al frente del caso está el inspector Unai López de Ayala, «Kraken», un policía obstinado que tendrá que descifrar el mensaje del asesino antes de que vuelva a actuar.</p>
+    </section>
+
+    <section>
+      <h2>Ficha técnica</h2>
+      <ul class="book-specs">
+        <li><strong>ISBN:</strong> 978-84-000-0000-0</li>
+        <li><strong>Páginas:</strong> 512</li>
+        <li><strong>Editorial:</strong> Planeta</li>
+        <li><strong>Encuadernación:</strong> Tapa blanda</li>
+      </ul>
+    </section>
+  </main>
+
+  <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+    <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+    <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+    <a href="carrito.html" class="btn-primary">Ir a la cesta</a>
+    <form method="dialog">
+      <button type="submit" class="btn-secondary">Seguir comprando</button>
+    </form>
+  </dialog>
+</body>
+</html>

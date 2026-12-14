@@ -1,73 +1,737 @@
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  color: #222;
-  background-color: #f7f4ef;
-  margin: 0;
+/* ==========================================================
+   La Trastienda · hoja de estilos (UD4 · bloques 4.1, 4.2 y 4.3)
+   ========================================================== */
+
+/* Reset universal (4.2 · S6) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-header {
-  background-color: #c9383f;
-  padding: 1rem;
+:root {
+  /* Escala primaria */
+  --color-primary-50:  #e2dbf7;
+  --color-primary-100: #c4b6ee;
+  --color-primary-200: #a792e6;
+  --color-primary-300: #8a6ede;
+  --color-primary-400: #6c49d5;
+  --color-primary-500: #532dc5;
+  --color-primary-600: #4927ac;
+  --color-primary-700: #3e2294;
+  --color-primary-800: #341c7b;
+  --color-primary-900: #2a1763;
+
+  /* Escala neutra */
+  --color-neutral-50:  #f7f6f8;
+  --color-neutral-100: #efeef2;
+  --color-neutral-200: #e7e5eb;
+  --color-neutral-300: #dedce4;
+  --color-neutral-400: #d6d4de;
+  --color-neutral-500: #d6d4de;
+  --color-neutral-600: #a9a4b9;
+  --color-neutral-700: #847c9a;
+  --color-neutral-800: #625b76;
+  --color-neutral-900: #413d4f;
+
+  /* Mapeo semántico (nombres exactos del temario) */
+  --bg-page: var(--color-neutral-50);
+  --bg-surface: #ffffff;
+  --text-main: var(--color-neutral-900);
+  --text-muted: var(--color-neutral-800);
+  --text-on-brand: #ffffff;
+  --border-subtle: var(--color-neutral-300);
+  --brand: var(--color-primary-600);
+  --brand-hover: var(--color-primary-700);
+
+  /* Experimento oklch() */
+  --color-accent-oklch: oklch(0.80 0.16 85);
+
+  /* Tipografía */
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  --text-xs: 0.75rem;    /* Caption (12 px) */
+  --text-sm: 0.875rem;   /* Body Small (14 px) */
+  --text-base: 1rem;     /* Body (16 px) */
+  --text-lg: 1.125rem;   /* H3 (18 px) */
+  --text-xl: 1.25rem;    /* H2 (20 px) */
+  --text-2xl: 1.5rem;    /* H1 (24 px) */
+  --text-3xl: 1.875rem;  /* Display (30 px) */
+
+  /* Radios de esquina (4.2 · S7) */
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Sombras de elevación (4.2 · S7) */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* Escala de capas (z-index) y fondo de overlays (4.2 · S8) */
+  --z-sticky:   20;
+  --z-overlay:  40; /* reserva: drawer y modal viven en la Top Layer */
+  --z-modal:    50; /* reserva */
+  --bg-backdrop: rgb(15 23 42 / 0.55);
+}
+
+/* ---------- Base ---------- */
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  margin: 0;
+
+  /* Contenedor móvil centrado (393 px de Figma) */
+  max-width: 393px;
+  margin-inline: auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;                    /* ocupa el alto sobrante: body mide como mínimo 100dvh */
+  padding-inline: 1rem;       /* márgenes laterales de 16 px */
+  padding-block-end: 1.5rem;
+}
+
+/* Hueco para la barra inferior fija solo si la página la tiene */
+main:has(~ nav) {
+  padding-block-end: 5rem;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: var(--text-2xl); }
+h2 { font-size: var(--text-xl); }
+h3 { font-size: var(--text-lg); }
+
+p {
+  max-width: 65ch;
 }
 
 a {
-  color: #8a1c2b;
+  color: var(--brand);
+
+  &:hover {
+    color: var(--brand-hover);
+  }
 }
 
-header a {
-  color: #fff;
+button {
+  font-family: inherit;
 }
 
-nav a[aria-current="page"] {
-  color: #8a1c2b;   
-  font-weight: bold;
-}
-
-nav a:not([aria-current="page"]) {
-  color: #777;
-}
-
-nav a:not([aria-current="page"]):hover {
-  color: #222;
-}
-
-nav a:not([aria-current="page"]):focus-visible {
-  outline: 3px solid #1f2a44;
+:focus-visible {
+  outline: 3px solid var(--brand);
   outline-offset: 2px;
 }
 
-.card {
-  background-color: #fff;
-  border: 1px solid #ddd;
+::selection {
+  background-color: var(--color-primary-100);
+  color: var(--text-main);
+}
+
+/* Medios fluidos (4.2 · S7) */
+img, picture, svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Detalle decorativo: línea de acento bajo los títulos de sección */
+section > h2::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-block-start: 0.4rem;
+  border-radius: 9999px;
+  background-color: var(--brand);
+}
+
+/* ---------- Iconos ---------- */
+.icon {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  vertical-align: middle;
+  color: var(--brand);
+}
+
+/* Botones de solo icono */
+button[aria-label] {
+  background: transparent;
+  border: 0;
+  color: var(--text-main);
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  min-width: 2.75rem;   /* área táctil mínima 44 px */
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  .icon {
+    color: currentColor;
+  }
+
+  &:hover {
+    background-color: var(--color-neutral-100);
+  }
+}
+
+/* ---------- Logotipo ---------- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  color: var(--text-main);
+  text-decoration: none;
+  margin: 0;
+
+  &:hover {
+    color: var(--text-main);
+  }
+
+  .icon {
+    color: var(--brand);
+  }
+}
+
+/* ---------- Cabecera (sticky) ---------- */
+header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-sticky);
+  background-color: var(--bg-surface);
+  border-block-end: 1px solid var(--border-subtle);
   padding: 1rem;
-  margin-bottom: 1rem;
+
+  /* Flexbox (4.3 · S10) */
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  /* Empuja el primer botón (index) o el contador (carrito) al final */
+  > button:first-of-type,
+  > p {
+    margin-block: 0;
+    margin-inline-start: auto;
+  }
+
+  > p {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
 }
 
-h2 + .card {
-  border: 2px solid #8a1c2b;
+/* Enlace de volver atrás (detalle) */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+
+  &:hover {
+    background-color: var(--color-neutral-100);
+    color: var(--text-main);
+  }
+
+  .icon {
+    color: currentColor;
+  }
 }
 
+/* ---------- Barra de navegación inferior (fija) ---------- */
+nav {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+
+  &[aria-label="Secciones de la app"] {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    max-width: 393px;
+    margin-inline: auto;
+    z-index: var(--z-sticky);
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    /* Flexbox (4.3 · S10) */
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding-block: 0.25rem;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;         /* área táctil mínima */
+    padding-inline: 0.5rem;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    text-decoration: none;
+
+    &[aria-current="page"] {
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    &:hover {
+      color: var(--text-main);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--brand);
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* ---------- Botones principales ---------- */
+.card button,
+.btn-primary {
+  display: inline-block;
+  background-color: var(--brand);
+  color: var(--text-on-brand);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;      /* 44 px de alto como mínimo */
+  min-height: 44px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--brand-hover);
+    color: var(--text-on-brand);
+  }
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--brand);
+  border: 1px solid var(--brand);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  min-height: 44px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-primary-50);
+  }
+}
+
+/* ---------- Portada (reutilizable) ---------- */
+.card-cover {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: center top;
+  background-color: var(--color-neutral-100);
+  border-radius: var(--radius-md);
+}
+
+/* ---------- Badges (reutilizable) ---------- */
 .badge {
   display: inline-block;
-  background-color: #8a1c2b;
-  color: #fff;
-  font-size: 0.8rem;
+  background-color: var(--color-accent-oklch);
+  background-image: linear-gradient(135deg, var(--color-accent-oklch), oklch(0.90 0.13 95));
+  color: var(--text-main);
+  font-size: var(--text-xs);
+  font-weight: 600;
   padding: 0.2rem 0.6rem;
-  border-radius: 1rem;
+  border-radius: 9999px;
+
+  &:empty {
+    display: none;
+  }
 }
 
-.badge:empty {
-  display: none;
+/* Punto indicador del badge destacado */
+.badge--featured::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline-end: 0.35rem;
+  border-radius: 50%;
+  background-color: var(--brand);
 }
 
+/* Badge flotando sobre la esquina de la portada */
+.card .badge,
+.book-cover-wrap .badge {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 1;
+}
+
+/* ---------- Tarjeta ---------- */
+.card {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  color: var(--text-main);
+  padding: 1rem;
+  margin-block-end: 1rem;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  .card-cover {
+    width: 8rem;              /* portada compacta dentro de la lista */
+    margin-block-end: 0.75rem;
+  }
+
+  .card-title {
+    margin-block-start: 0;
+    margin-block-end: 0.25rem;
+
+    a {
+      color: var(--text-main);
+      text-decoration: none;
+    }
+  }
+
+  .card-author {
+    margin-block: 0 0.75rem;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .card-price {
+    margin: 0;
+    color: var(--brand);
+    font-weight: 700;
+  }
+
+  /* Precio a un lado y botón al otro (Flexbox) */
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+}
+
+/* Primera tarjeta de cada sección */
+h2 + .card {
+  border: 2px solid var(--brand);
+  margin-block-start: 1rem;
+}
+
+/* Tarjetas con badge visible */
 article:has(.badge:not(:empty)) {
-  border: 2px solid #c8962e;
-  background-color: #fff8e6;
+  background-color: var(--color-primary-50);
 }
 
-button[aria-label] {
-  background: none;
-  border: 1px solid #ccc;
-  border-radius: 0.4rem;
-  cursor: pointer;
+/* ---------- Menú lateral (popover) ---------- */
+.drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inset-inline-end: auto;   /* anula el centrado por defecto de [popover] */
+  margin: 0;
+  width: min(75vw, 295px);
+  height: 100dvh;
+  padding: 1.5rem;
+  border: 0;
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: var(--shadow-lg);
+
+  /* Flexbox solo cuando está abierto, para que nunca se vea antes */
+  &:popover-open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  > button {
+    align-self: flex-end;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      color: var(--brand);
+    }
+  }
+
+  &::backdrop {
+    background-color: var(--bg-backdrop);
+  }
+}
+
+/* ---------- Ventana modal (dialog) ---------- */
+.modal {
+  max-width: min(90vw, 350px);
+  padding: 1.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: var(--shadow-lg);
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  h2 {
+    margin: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .btn-primary {
+    align-self: stretch;
+  }
+
+  form button {
+    width: 100%;
+  }
+
+  &::backdrop {
+    background-color: var(--bg-backdrop);
+  }
+}
+
+/* ---------- Carrito ---------- */
+.cart-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+
+  /* Flexbox: separación limpia entre líneas */
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cart-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 0.75rem;
+
+  .card-cover {
+    width: 4.5rem;
+    flex-shrink: 0;
+  }
+
+  .cart-info {
+    flex: 1;
+    min-width: 0;
+
+    h2 {
+      margin: 0;
+      font-size: var(--text-base);
+    }
+
+    p {
+      margin: 0.15rem 0 0.5rem;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+  }
+
+  .cart-qty {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    span {
+      min-width: 1.25rem;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .cart-price {
+      margin: 0;
+      margin-inline-start: auto;
+      font-size: var(--text-base);
+      font-weight: 700;
+      color: var(--brand);
+    }
+  }
+}
+
+.cart-summary-box {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 1rem;
+
+  h2 {
+    margin-block-start: 0;
+  }
+
+  .btn-primary {
+    display: block;
+    margin-block-start: 1rem;
+  }
+}
+
+/* Filas de resumen (Flexbox) */
+.cart-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin: 0;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  > div:last-child {
+    padding-block-start: 0.5rem;
+    border-block-start: 1px solid var(--border-subtle);
+    font-weight: 700;
+    font-size: var(--text-lg);
+  }
+}
+
+/* ---------- Ficha de detalle ---------- */
+.book-detail {
+  .card-cover {
+    width: 200px;
+  }
+}
+
+.book-cover-wrap {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  margin-inline: auto;
+  margin-block: 1.5rem 1rem;
+}
+
+.book-title {
+  margin-block: 0 0.25rem;
+}
+
+.book-author {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Etiquetas temáticas adaptables (Flexbox con wrap) */
+.book-tags {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+
+  li {
+    background-color: var(--color-neutral-100);
+    border: 1px solid var(--border-subtle);
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    font-size: var(--text-xs);
+  }
+}
+
+.book-price {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.book-detail > .btn-primary {
+  width: 100%;
+}
+
+.book-synopsis {
+  margin-block-start: 1.5rem;
+
+  /* Capitular editorial */
+  > p:first-of-type::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-size: 3.25rem;
+    line-height: 0.9;
+    font-weight: 700;
+    color: var(--brand);
+    padding-inline-end: 0.4rem;
+  }
+}
+
+.book-specs {
+  padding-inline-start: 1.25rem;
+
+  li {
+    margin-block-end: 0.25rem;
+  }
+
+  li::marker {
+    color: var(--brand);
+  }
 }
